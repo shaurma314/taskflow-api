@@ -18,7 +18,7 @@ TaskFlow is a REST API designed to help teams organize, assign, and manage tasks
 Run the following commands in your terminal:
 
 ```bash
-git clone <https://github.com/shaurma314/taskflow-api>
+git clone https://github.com/shaurma314/taskflow-api
 cd taskflow-api
 uv sync
 ```
