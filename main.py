@@ -2,8 +2,10 @@ from fastapi import Depends
 from connection import get_db
 import fastapi
 from sqlalchemy import select
+from routers.auth import router as router_auth
 
 app = fastapi.FastAPI()
+app.include_router(router_auth)
 
 @app.get("/health")
 def get_health():
