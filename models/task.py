@@ -1,7 +1,9 @@
 from models.base import Base
 from sqlalchemy import ForeignKey, String, Text, DateTime, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import datetime
+
+
 
 class Task(Base):
     __tablename__ = "tasks"
@@ -14,3 +16,6 @@ class Task(Base):
     status: Mapped[str] = mapped_column(String(20), nullable=False)
     priority: Mapped[str] = mapped_column(String(20), nullable=False)
     deadline: Mapped[datetime|None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    assignee: Mapped["User| None"] = relationship(back_populates="tasks")
+    project: Mapped["Project"] = relationship(back_populates="tasks")

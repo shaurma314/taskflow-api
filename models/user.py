@@ -3,7 +3,7 @@ from datetime import datetime
 from models.base import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from models.project_members import ProjectMembers
+
 
 
 
@@ -16,4 +16,5 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    membership: Mapped[list["ProjectMembers"]] = relationship(back_populates="user")
+    memberships: Mapped[list["ProjectMember"]] = relationship(back_populates="user")
+    tasks: Mapped[list["Task"]] = relationship(back_populates="assignee")

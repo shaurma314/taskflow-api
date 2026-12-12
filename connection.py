@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-url = URL.create("postgresql+psycopg",
+url = URL.create("postgresql+asyncpg",
                  host= os.getenv("DB_HOST"),
                  database=os.getenv("DB_NAME"),
                  username=os.getenv("DB_USER"),
