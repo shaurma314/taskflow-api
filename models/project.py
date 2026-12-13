@@ -14,5 +14,5 @@ class Project(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     memberships: Mapped[list["ProjectMember"]] = relationship(back_populates ="project")
-    tasks: Mapped[list["Task"]] = relationship(back_populates="project")
+    tasks: Mapped[list["Task"] | None] = relationship(back_populates="project")
 
