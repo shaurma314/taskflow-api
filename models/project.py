@@ -13,6 +13,6 @@ class Project(Base):
     description: Mapped[str | None] = mapped_column(String(500), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
-    memberships: Mapped[list["ProjectMember"]] = relationship(back_populates ="project")
-    tasks: Mapped[list["Task"] | None] = relationship(back_populates="project")
+    memberships: Mapped[list["ProjectMember"]] = relationship(back_populates ="project", cascade="save-update, merge, delete", passive_deletes=True)
+    tasks: Mapped[list["Task"] | None] = relationship(back_populates="project", cascade="save-update, merge, delete", passive_deletes=True)
 
