@@ -16,6 +16,7 @@ class Task(Base):
     status: Mapped[str] = mapped_column(String(20), nullable=False)
     priority: Mapped[str] = mapped_column(String(20), nullable=False)
     deadline: Mapped[datetime|None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),server_default=func.now())
 
-    assignee: Mapped["User| None"] = relationship(back_populates="tasks")
+    assignee: Mapped["User | None"] = relationship(back_populates="tasks")
     project: Mapped["Project"] = relationship(back_populates="tasks")

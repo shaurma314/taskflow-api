@@ -5,11 +5,13 @@ from sqlalchemy import select
 from routers.auth import router as router_auth
 from routers.users import get_router
 from routers.projects import router as router_projects
+from routers.tasks import router as router_tasks
 
 app = fastapi.FastAPI()
 app.include_router(router_auth)
 app.include_router(get_router)
 app.include_router(router_projects)
+app.include_router(router_tasks)
 
 
 @app.get("/health")
